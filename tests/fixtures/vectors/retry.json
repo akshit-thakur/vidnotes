@@ -1,0 +1,50 @@
+{
+ "restart": [
+  {
+   "after": null,
+   "expect": "ingest"
+  },
+  {
+   "after": "ingest",
+   "expect": "ingest"
+  },
+  {
+   "after": "extract",
+   "expect": "ingest"
+  },
+  {
+   "after": "transcribe",
+   "expect": "transcribe"
+  },
+  {
+   "after": "diarize",
+   "expect": "diarize"
+  },
+  {
+   "after": "merge",
+   "expect": "diarize"
+  },
+  {
+   "after": "summarize",
+   "expect": "summarize"
+  },
+  {
+   "after": "persist",
+   "expect": "summarize"
+  }
+ ],
+ "errors": [
+  {
+   "message": "CUDA out of memory",
+   "transient": true
+  },
+  {
+   "message": "Insufficient Memory for buffer",
+   "transient": true
+  },
+  {
+   "message": "file not found",
+   "transient": false
+  }
+ ]
+}

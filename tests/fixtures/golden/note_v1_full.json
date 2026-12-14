@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "derived_title": "Quarterly Budget Review",
+    "tldr": "The team reviewed the Q3 budget. Spending came in under target.",
+    "key_points": [
+      {
+        "text": "Q3 came in 8% under target.",
+        "timestamp": 12.0
+      },
+      {
+        "text": "Hiring is paused.",
+        "timestamp": null
+      },
+      {
+        "text": "Travel was cut.",
+        "timestamp": 125.25
+      }
+    ],
+    "action_items": [
+      {
+        "text": "Send the revised forecast.",
+        "owner": "SPEAKER_01",
+        "due": "Friday"
+      },
+      {
+        "text": "Book the offsite.",
+        "owner": "SPEAKER_00",
+        "due": null
+      },
+      {
+        "text": "Review vendor list.",
+        "owner": null,
+        "due": null
+      }
+    ],
+    "speaker_summary": {
+      "SPEAKER_01": "Presented the numbers.",
+      "SPEAKER_00": "Asked about hiring."
+    }
+  },
+  "duration": 1834.56,
+  "prompt_version": "summarize_v1"
+}

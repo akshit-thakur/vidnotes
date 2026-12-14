@@ -1,0 +1,36 @@
+{
+  "language": "en",
+  "duration_seconds": 30.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": " Hi everyone, this is the first speaker introducing the meeting.",
+      "words": []
+    },
+    {
+      "start": 6.2,
+      "end": 12.5,
+      "text": " Thanks. I am the second speaker. I will cover the agenda.",
+      "words": []
+    },
+    {
+      "start": 12.6,
+      "end": 18.4,
+      "text": " First item: budget. We're tracking under target this quarter.",
+      "words": []
+    },
+    {
+      "start": 18.6,
+      "end": 24.0,
+      "text": " Got it. Second item: hiring. Two open requisitions remain.",
+      "words": []
+    },
+    {
+      "start": 24.2,
+      "end": 29.8,
+      "text": " Sounds good. Let's wrap up. Thank you all for attending.",
+      "words": []
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}{% from "macros.html" import badge %}
+{% block title %}{{ job.title }} · VidNotes{% endblock %}
+{% block page %}job{% endblock %}
+{% block content %}
+<div data-watch-job="{{ job.id }}">
+<header class="page-head">
+  <div><h1>{{ job.title }}</h1><div class="muted">Created {{ dt(job.created_at) }}{% if job.completed_at %} · finished {{ dt(job.completed_at) }}{% endif %}</div></div>
+  {{ badge(job.stage, job.is_running) }}
+</header>
+
+{% if job.stage == "failed" and job.error_message %}
+<div class="flash error">Failed at {{ STAGE_LABELS[job.error_stage]|lower if job.error_stage else "an unknown stage" }}: {{ job.error_message }}</div>
+{% endif %}
+
+<section class="card">
+  <h2>Pipeline</h2>
+  <ol class="steps">
+  {% for step in steps %}
+    <li class="step {{ step.state }}">
+      <span class="dot"></span><span class="step-label">{{ step.label }}</span>
+      {% if step.state == "running" and job.is_running %}
+        <span class="spacer"></span>
+        <span class="small muted" data-progress-text>{{ last.message if last and last.message else "" }}</span>
+        {% if since %}<span class="small muted elapsed" data-since="{{ since.isoformat() }}"></span>{% endif %}
+      {% endif %}
+    </li>
+    {% if step.state == "running" and job.is_running %}
+    <li class="step-bar" data-progress-job="{{ job.id }}"><div class="bar"><span style="width: {{ (last.progress_pct if last and last.progress_pct else 0)|round(1) }}%"></span></div></li>
+    {% endif %}
+  {% endfor %}
+  </ol>
+  {% if job.stage in ["ingest", "queued"] and not job.is_running %}<p class="muted small">Queued — waiting for the worker.</p>{% endif %}
+</section>
+
+{% if note %}
+<section class="card ready">
+  <span>✅ Note ready</span><a class="btn primary" href="/notes/{{ note.uuid }}">View note</a>
+</section>
+{% endif %}
+
+<section class="actions">
+  {% if job.stage == "failed" %}<form method="post" action="/jobs/{{ job.id }}/retry"><button class="btn primary">Retry job</button></form>{% endif %}
+  {% if job.stage not in ["done", "failed"] %}<form method="post" action="/jobs/{{ job.id }}/cancel"><button class="btn">Cancel job</button></form>{% endif %}
+  {% if job.stage in ["done", "failed"] %}
+  <details class="menu">
+    <summary class="btn">Re-run ▾</summary>
+    <div class="menu-body">
+      <form method="post" action="/jobs/{{ job.id }}/rerun"{% if note %} data-confirm="Re-summarize this recording? The current note is replaced."{% endif %}><input type="hidden" name="from_stage" value="summarize"><input type="hidden" name="prompt_version" value="{{ job.summarize_prompt_version }}"><button>Summarize again</button></form>
+      <form method="post" action="/jobs/{{ job.id }}/rerun"{% if note %} data-confirm="Re-summarize this recording as a chapter: prose paragraphs instead of bullet points. The current note is replaced."{% endif %}><input type="hidden" name="from_stage" value="summarize"><input type="hidden" name="prompt_version" value="chapter_v1"><button>Summarize as chapter</button></form>
+      {% if has_audio and not job.audio_discarded_at %}
+      <form method="post" action="/jobs/{{ job.id }}/rerun" class="inline"{% if note %} data-confirm="Transcribe this recording again? The current note is replaced."{% endif %}><input type="hidden" name="from_stage" value="transcribe">
+        <select name="whisper_model">{% for m in WHISPER_MODELS %}<option value="{{ m }}" {{ 'selected' if m == job.whisper_model }}>{{ m }}</option>{% endfor %}</select>
+        <button>Transcribe again</button></form>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+  <span class="spacer"></span>
+  <form method="post" action="/jobs/{{ job.id }}/delete" data-confirm="Delete this job? Its folder, transcript, note and Markdown file are removed.">
+    <button class="btn danger" {{ 'disabled' if job.is_running }}>Delete job</button>
+  </form>
+</section>
+
+<details class="card">
+  <summary>Details</summary>
+  <dl class="grid">
+    <dt>Source</dt><dd>{% if job.source_url %}<a href="{{ job.source_url }}" target="_blank" rel="noopener">{{ job.source_url }}</a>{% else %}{{ job.source_filename or "—" }}{% endif %}</dd>
+    <dt>Length</dt><dd>{{ job.duration_seconds|duration or "—" }}</dd>
+    <dt>Whisper model</dt><dd>{{ job.whisper_model }}</dd>
+    <dt>Summary model</dt><dd>{{ job.summarize_model|model_name }}</dd>
+    <dt>Summary style</dt><dd>{{ "Chapter summary" if job.summarize_prompt_version == "chapter_v1" else "Standard summary" }}</dd>
+    <dt>Failed attempts</dt><dd>{{ job.retry_count }}</dd>
+    {% if job.audio_discarded_at %}<dt>Audio</dt><dd>Discarded {{ dt(job.audio_discarded_at) }}</dd>{% endif %}
+  </dl>
+</details>
+
+<details class="card">
+  <summary>Event log ({{ events|length }})</summary>
+  <table class="log">
+    {% for e in events %}
+    <tr class="{{ 'red-text' if e.type == 'error' }}"><td class="muted">{{ dt(e.created_at) }}</td><td>{{ e.stage }} · {{ e.ui_name }}</td>
+      <td>{% if e.progress_pct is not none %}{{ e.progress_pct|round|int }}% {% endif %}{{ e.message or "" }}{% if e.details and e.details.cached %} cached{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</details>
+</div>
+{% endblock %}

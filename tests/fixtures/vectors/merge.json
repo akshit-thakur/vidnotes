@@ -1,0 +1,159 @@
+{
+ "assign": [
+  {
+   "id": "no-speakers",
+   "speakers": [],
+   "start": 0,
+   "end": 5,
+   "expect": "SPEAKER_00"
+  },
+  {
+   "id": "max-overlap",
+   "speakers": [
+    [
+     0,
+     3,
+     "SPEAKER_00"
+    ],
+    [
+     2.5,
+     6,
+     "SPEAKER_01"
+    ]
+   ],
+   "start": 1,
+   "end": 5,
+   "expect": "SPEAKER_01"
+  },
+  {
+   "id": "nearest-midpoint-after",
+   "speakers": [
+    [
+     0,
+     5,
+     "SPEAKER_00"
+    ],
+    [
+     20,
+     25,
+     "SPEAKER_01"
+    ]
+   ],
+   "start": 18,
+   "end": 19,
+   "expect": "SPEAKER_01"
+  },
+  {
+   "id": "nearest-midpoint-before",
+   "speakers": [
+    [
+     0,
+     5,
+     "SPEAKER_00"
+    ],
+    [
+     20,
+     25,
+     "SPEAKER_01"
+    ]
+   ],
+   "start": 6,
+   "end": 7,
+   "expect": "SPEAKER_00"
+  },
+  {
+   "id": "overlap-tie-first",
+   "speakers": [
+    [
+     0,
+     2,
+     "SPEAKER_01"
+    ],
+    [
+     2,
+     4,
+     "SPEAKER_00"
+    ]
+   ],
+   "start": 0,
+   "end": 4,
+   "expect": "SPEAKER_01"
+  },
+  {
+   "id": "midpoint-tie-first",
+   "speakers": [
+    [
+     5,
+     7,
+     "SPEAKER_02"
+    ],
+    [
+     13,
+     15,
+     "SPEAKER_03"
+    ]
+   ],
+   "start": 10,
+   "end": 10,
+   "expect": "SPEAKER_02"
+  },
+  {
+   "id": "single-turn-covers",
+   "speakers": [
+    [
+     0,
+     10,
+     "SPEAKER_03"
+    ]
+   ],
+   "start": 2,
+   "end": 3,
+   "expect": "SPEAKER_03"
+  },
+  {
+   "id": "larger-share-wins",
+   "speakers": [
+    [
+     0,
+     4,
+     "SPEAKER_00"
+    ],
+    [
+     4,
+     10,
+     "SPEAKER_01"
+    ]
+   ],
+   "start": 0,
+   "end": 10,
+   "expect": "SPEAKER_01"
+  }
+ ],
+ "canonical": [
+  {
+   "id": "int",
+   "label": 3,
+   "expect": "SPEAKER_03"
+  },
+  {
+   "id": "short",
+   "label": "SPEAKER_3",
+   "expect": "SPEAKER_03"
+  },
+  {
+   "id": "lower",
+   "label": "speaker_12",
+   "expect": "SPEAKER_12"
+  },
+  {
+   "id": "digit",
+   "label": "0",
+   "expect": "SPEAKER_00"
+  },
+  {
+   "id": "name",
+   "label": "alice",
+   "expect": "ALICE"
+  }
+ ]
+}

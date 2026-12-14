@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VidNotes{% endblock %}</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css?v={{ version }}">
+  <script src="/static/app.js?v={{ version }}" defer></script>
+</head>
+<body data-page="{% block page %}{% endblock %}">
+  <aside class="sidebar">
+    <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28"><span>VidNotes</span></a>
+    <a class="btn primary new" href="/new">+ New job</a>
+    <nav>
+      <a href="/" class="{{ 'active' if nav == 'notes' }}">Notes</a>
+      <a href="/jobs" class="{{ 'active' if nav == 'jobs' }}">Jobs
+        {% if counts.failed %}<span class="badge red" title="failed">{{ counts.failed }}</span>{% endif %}
+        {% if counts.active %}<span class="badge blue" title="active">{{ counts.active }}</span>{% endif %}
+      </a>
+      <a href="/search" class="{{ 'active' if nav == 'search' }}">Search</a>
+      <a href="/settings" class="{{ 'active' if nav == 'settings' }}">Settings</a>
+    </nav>
+    <form class="quick-search" action="/search" method="get"><input name="q" type="search" placeholder="Search notes" aria-label="Search notes"></form>
+  </aside>
+  <main>
+    {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+    {% if message %}<div class="flash ok" role="status">{{ message }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

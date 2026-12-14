@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "macros.html" import badge %}
+{% block title %}Jobs · VidNotes{% endblock %}
+{% block page %}jobs{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Jobs</h1>
+  <nav class="segmented">
+    {% for f in ["all", "active", "done", "failed"] %}<a href="/jobs?filter={{ f }}" class="{{ 'active' if filter == f }}">{{ f|capitalize }}</a>{% endfor %}
+  </nav>
+</header>
+{% if jobs %}
+<div class="list">
+{% for j in jobs %}
+  <a class="row" href="/jobs/{{ j.id }}">
+    <div class="row-head">
+      <span class="kind">{{ "🔗" if j.source_kind == "url" else "🎞" }}</span>
+      <span class="row-title">{{ j.title }}</span>
+      <span class="spacer"></span>
+      {% if j.note_uuid %}<span class="has-note" title="Has a note">note</span>{% endif %}
+      {{ badge(j.stage, j.is_claimed) }}
+    </div>
+    <div class="muted small">#{{ j.id }} · {{ dt(j.created_at) }}{% if j.stage == "failed" and j.error_message %} · <span class="red-text">{{ j.error_message }}</span>{% endif %}</div>
+    {% set p = progress.get(j.id) %}
+    {% if p %}
+    <div class="live" data-progress-job="{{ j.id }}">
+      <div class="bar"><span style="width: {{ (p.pct or 0)|round(1) }}%"></span></div>
+      <span class="small muted" data-progress-text>{{ p.label }}{% if p.message %} — {{ p.message }}{% endif %}</span>
+    </div>
+    {% endif %}
+  </a>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty"><h2>{{ "No jobs yet" if filter == "all" else "No " ~ filter ~ " jobs" }}</h2>{% if filter == "all" %}<a class="btn primary" href="/new">New job</a>{% endif %}</div>
+{% endif %}
+{% endblock %}

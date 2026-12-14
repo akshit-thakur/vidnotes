@@ -1,0 +1,39 @@
+{
+ "cases": [
+  {
+   "id": "chunk",
+   "owner": "CHUNK_01",
+   "expect": null
+  },
+  {
+   "id": "lower",
+   "owner": "chunk_01",
+   "expect": null
+  },
+  {
+   "id": "mixed",
+   "owner": "CHUNK_01, SPEAKER_00",
+   "expect": "SPEAKER_00"
+  },
+  {
+   "id": "only-chunks",
+   "owner": "CHUNK_00 and CHUNK_01",
+   "expect": null
+  },
+  {
+   "id": "speaker",
+   "owner": "SPEAKER_01",
+   "expect": "SPEAKER_01"
+  },
+  {
+   "id": "names",
+   "owner": "Ana, Ben",
+   "expect": "Ana, Ben"
+  },
+  {
+   "id": "none",
+   "owner": null,
+   "expect": null
+  }
+ ]
+}

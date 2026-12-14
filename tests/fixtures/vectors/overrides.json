@@ -1,0 +1,70 @@
+{
+ "cases": [
+  {
+   "id": "zero-turns-off",
+   "stored": {
+    "diarizer": {
+     "enabled": true
+    },
+    "worker": {
+     "transient_retry_attempts": 7
+    }
+   },
+   "env": {
+    "VIDNOTES_DIARIZER__ENABLED": "0"
+   },
+   "expect": {
+    "diarizer.enabled": false,
+    "worker.transient_retry_attempts": 7
+   }
+  },
+  {
+   "id": "one-turns-on",
+   "stored": {
+    "diarizer": {
+     "enabled": false
+    }
+   },
+   "env": {
+    "VIDNOTES_DIARIZER__ENABLED": "1"
+   },
+   "expect": {
+    "diarizer.enabled": true
+   }
+  },
+  {
+   "id": "word-false",
+   "stored": {},
+   "env": {
+    "VIDNOTES_DIARIZER__ENABLED": "FALSE"
+   },
+   "expect": {
+    "diarizer.enabled": false
+   }
+  },
+  {
+   "id": "zero-number-stays-number",
+   "stored": {},
+   "env": {
+    "VIDNOTES_WORKER__TRANSIENT_RETRY_WAIT_S": "0"
+   },
+   "expect": {
+    "worker.transient_retry_wait_s": 0
+   }
+  },
+  {
+   "id": "bad-value-keeps-section",
+   "stored": {
+    "worker": {
+     "transient_retry_attempts": 7
+    }
+   },
+   "env": {
+    "VIDNOTES_WORKER__POLL_INTERVAL_S": "soon"
+   },
+   "expect": {
+    "worker.transient_retry_attempts": 7
+   }
+  }
+ ]
+}

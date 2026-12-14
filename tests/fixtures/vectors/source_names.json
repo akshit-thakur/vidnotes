@@ -1,0 +1,89 @@
+{
+ "extension": [
+  {
+   "id": "plain",
+   "name": "talk.M4A",
+   "expect": ".m4a"
+  },
+  {
+   "id": "none",
+   "name": "talk",
+   "expect": ".bin"
+  },
+  {
+   "id": "empty",
+   "name": "",
+   "expect": ".bin"
+  },
+  {
+   "id": "hidden",
+   "name": ".mp3",
+   "expect": ".bin"
+  },
+  {
+   "id": "trailing-dot",
+   "name": "talk.",
+   "expect": ".bin"
+  },
+  {
+   "id": "part",
+   "name": "x.part",
+   "expect": ".bin"
+  },
+  {
+   "id": "partial",
+   "name": "x.partial",
+   "expect": ".bin"
+  },
+  {
+   "id": "ytdl",
+   "name": "x.ytdl",
+   "expect": ".bin"
+  },
+  {
+   "id": "too-long",
+   "name": "x.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "expect": ".bin"
+  },
+  {
+   "id": "eleven",
+   "name": "x.abcdefghijk",
+   "expect": ".bin"
+  },
+  {
+   "id": "ten",
+   "name": "x.abcdefghij",
+   "expect": ".abcdefghij"
+  },
+  {
+   "id": "space",
+   "name": "x.exe ",
+   "expect": ".bin"
+  },
+  {
+   "id": "symbol",
+   "name": "x.m$4",
+   "expect": ".bin"
+  }
+ ],
+ "recording": [
+  {
+   "id": "file",
+   "kind": "file",
+   "name": "talk.mp3",
+   "accepted": true
+  },
+  {
+   "id": "folder",
+   "kind": "folder",
+   "name": "Folder.mp3",
+   "accepted": false
+  },
+  {
+   "id": "package",
+   "kind": "folder",
+   "name": "Pictures.photoslibrary",
+   "accepted": false
+  }
+ ]
+}

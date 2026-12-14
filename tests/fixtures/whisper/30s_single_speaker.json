@@ -1,0 +1,36 @@
+{
+  "language": "en",
+  "duration_seconds": 30.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.5,
+      "text": " Welcome to the demo recording.",
+      "words": [
+        { "start": 0.0, "end": 0.4, "word": " Welcome", "probability": 0.99 },
+        { "start": 0.4, "end": 0.6, "word": " to", "probability": 0.99 },
+        { "start": 0.6, "end": 0.8, "word": " the", "probability": 0.99 },
+        { "start": 0.8, "end": 1.4, "word": " demo", "probability": 0.97 },
+        { "start": 1.4, "end": 2.2, "word": " recording.", "probability": 0.96 }
+      ]
+    },
+    {
+      "start": 4.6,
+      "end": 12.0,
+      "text": " This audio contains thirty seconds of a single speaker.",
+      "words": []
+    },
+    {
+      "start": 12.1,
+      "end": 19.8,
+      "text": " It is intended for unit tests of the transcription pipeline.",
+      "words": []
+    },
+    {
+      "start": 19.9,
+      "end": 28.5,
+      "text": " End of the recording, thank you for listening.",
+      "words": []
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Settings · VidNotes{% endblock %}
+{% block page %}settings{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Settings</h1></header>
+<form method="post" action="/settings">
+<section class="card">
+  <h2>Summaries</h2>
+  <p class="{{ 'ok-text' if preflight.llm_ok else 'red-text' }}">{{ preflight.llm }}</p>
+  <div class="form-grid">
+    <label>Summary model
+      <select name="llm.model_id">{% for row in llm_models %}<option value="{{ row.m.id }}" {{ 'selected' if row.m.id == settings.llm.model_id }}>{{ row.m.display_name }}{{ "" if row.installed else " (not imported)" }}</option>{% endfor %}</select></label>
+    <label>Context (tokens) <input name="llm.context_tokens" type="number" min="4096" max="40960" step="1024" value="{{ settings.llm.context_tokens }}"></label>
+    <label>Max summary length (tokens) <input name="llm.max_output_tokens" type="number" min="256" max="8192" value="{{ settings.llm.max_output_tokens }}"></label>
+  </div>
+  <p class="muted small">Longer transcripts are summarized in parts that fit the context. On a 12 GB GPU, 16k is safe with Qwen3 8B; lower it if summaries run out of memory.</p>
+</section>
+<section class="card">
+  <h2>Transcription</h2>
+  <p class="muted small">{{ "Apple GPU" if apple else ("GPU: " ~ gpus ~ " CUDA device(s)" if gpus else "No CUDA GPU found; using the CPU") }}. Running on <strong>{{ device }}</strong> with <strong>{{ compute }}</strong>.</p>
+  <div class="form-grid">
+    <label>Default Whisper model
+      <select name="whisper.default_model">{% for m in WHISPER_MODELS %}<option value="{{ m }}" {{ 'selected' if m == settings.whisper.default_model }}>{{ WHISPER_LABELS[m] }}</option>{% endfor %}</select></label>
+    <label>Device
+      <select name="whisper.device">{% for d in (["auto", "mlx", "cpu"] if apple else ["auto", "cuda", "cpu"]) %}<option {{ 'selected' if d == settings.whisper.device }}>{{ d }}</option>{% endfor %}</select></label>
+    <label>Precision
+      <select name="whisper.compute_type">{% for c in ["auto", "float16", "int8_float16", "int8", "float32"] %}<option {{ 'selected' if c == settings.whisper.compute_type }}>{{ c }}</option>{% endfor %}</select></label>
+  </div>
+</section>
+<section class="card">
+  <h2>Speakers</h2>
+  <div class="form-grid">
+    <label class="check"><input type="checkbox" name="diarizer.enabled" {{ 'checked' if settings.diarizer.enabled }}> Identify speakers</label>
+    <label>Clustering threshold <input name="diarizer.threshold" type="number" step="0.05" min="0.1" max="1.5" value="{{ settings.diarizer.threshold }}"></label>
+  </div>
+  <p class="muted small">Raise the threshold if one person shows up as two speakers; lower it if two people are merged.</p>
+</section>
+<section class="card">
+  <h2>Tools</h2>
+  <div class="form-grid">
+    <label>ffmpeg <input name="tools.ffmpeg_path" {{ "" if local else "disabled" }} value="{{ settings.tools.ffmpeg_path }}" placeholder="{{ preflight.tools.ffmpeg or 'not found' }}"></label>
+    <label>ffprobe <input name="tools.ffprobe_path" {{ "" if local else "disabled" }} value="{{ settings.tools.ffprobe_path }}" placeholder="{{ preflight.tools.ffprobe or 'not found' }}"></label>
+    <label>yt-dlp <input name="tools.ytdlp_path" {{ "" if local else "disabled" }} value="{{ settings.tools.ytdlp_path }}" placeholder="{{ preflight.tools.ytdlp or 'not found' }}"></label>
+  </div>
+  <p class="muted small">Leave empty to find them automatically (PATH and the usual install folders).{% if not local %} Tool paths can only be changed from a browser on the VidNotes computer.{% endif %}</p>
+</section>
+<section class="card">
+  <h2>Display</h2>
+  <div class="form-grid"><label>Time zone <input name="display.timezone" value="{{ settings.display.timezone }}" placeholder="This computer's time zone (e.g. Asia/Kolkata, UTC)"></label></div>
+</section>
+<div class="actions"><button class="btn primary">Save settings</button></div>
+</form>
+
+<section class="card" id="models">
+  <h2>Summary models (Hugging Face, loaded in the app)</h2>
+  <p class="muted small">Download a model with the command shown (from the VidNotes folder), then import its folder. VidNotes checks every file against its published SHA-256 and keeps its own copy, so the download can be deleted afterwards. Running on <strong>{{ "the Apple GPU (MLX)" if apple else llm_device }}</strong>.</p>
+  <table class="models">
+    {% for row in llm_models %}
+    <tr><td><strong>{{ row.m.display_name }}</strong><div class="muted small">{{ row.m.note }} {{ (row.m.total_bytes / 1e9)|round(1) }} GB.</div>
+        {% if row.installed %}<div class="ok-text small">Imported {{ row.installed.verified_at }}, checksums verified</div>
+        {% else %}<code class="small">{{ row.m.download_command }}</code>{% endif %}</td>
+      <td>{% if row.installed and local %}<form method="post" action="/settings/models/llm" data-confirm="Remove {{ row.m.display_name }}?"><input type="hidden" name="model_id" value="{{ row.m.id }}"><button class="btn small" name="action" value="remove">Remove</button></form>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% if import_task %}
+    <p class="{{ 'red-text' if import_task.error else 'muted' }}">{% if import_task.error %}Import failed: {{ import_task.error }}{% else %}{{ import_task.message }} {{ ((import_task.fraction or 0) * 100)|round|int }}%{% endif %}</p>
+  {% endif %}
+  {% if local %}
+  <form method="post" action="/settings/models/llm" class="form-grid">
+    <label class="wide">Model folder on this computer <input name="folder" required placeholder="C:\Users\you\vidnotes\models\Qwen3-8B-bnb-4bit"></label>
+    <div class="wide"><button class="btn primary" name="action" value="import" {{ 'disabled' if import_task and not import_task.error }}>Import folder</button></div>
+  </form>
+  {% else %}
+  <p class="muted small">Importing and removing models is done in a browser on the VidNotes computer.</p>
+  {% endif %}
+
+  <h2 style="margin-top:22px">Speech models</h2>
+  <table class="models">
+    {% for w in whisper %}
+    <tr><td>Whisper {{ w.size }}</td>
+      <td class="muted">{% if w.task %}{{ w.task.error or w.task.message }}{% elif w.present %}{{ (w.bytes / 1048576)|round|int }} MB{% else %}not downloaded{% endif %}</td>
+      <td>{% if not w.task or w.task.error %}<form method="post" action="/settings/models/whisper"><input type="hidden" name="size" value="{{ w.size }}">
+        {% if w.present %}{% if local %}<button class="btn small" name="action" value="remove">Remove</button>{% endif %}{% else %}<button class="btn small" name="action" value="download">Download</button>{% endif %}</form>{% endif %}</td></tr>
+    {% endfor %}
+    <tr><td>Speaker models</td>
+      <td class="muted">{% if speaker.task %}{{ speaker.task.error or speaker.task.message }}{% elif speaker.present %}{{ (speaker.bytes / 1048576)|round|int }} MB{% else %}not downloaded{% endif %}</td>
+      <td>{% if not speaker.task or speaker.task.error %}<form method="post" action="/settings/models/speaker">
+        {% if speaker.present %}{% if local %}<button class="btn small" name="action" value="remove">Remove</button>{% endif %}{% else %}<button class="btn small" name="action" value="download">Download</button>{% endif %}</form>{% endif %}</td></tr>
+  </table>
+  <p class="muted small">Whisper and speaker models also download the first time a job needs them.</p>
+</section>
+
+<section class="card">
+  <h2>Library</h2>
+  <dl class="grid"><dt>Folder</dt><dd><code>{{ paths.root }}</code></dd><dt>Notes</dt><dd><code>{{ paths.notes }}</code></dd><dt>Logs</dt><dd><code>{{ paths.logs }}</code></dd></dl>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% from "macros.html" import note_row %}
+{% block page %}notes{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Recent notes</h1>
+  <div class="pills">
+    {% if counts.active %}<a class="pill blue" href="/jobs?filter=active">{{ counts.active }} active</a>{% endif %}
+    {% if counts.failed %}<a class="pill red" href="/jobs?filter=failed">{{ counts.failed }} failed</a>{% endif %}
+  </div>
+</header>
+{% if notes %}
+<div class="list">{% for n in notes %}{{ note_row(n, dt) }}{% endfor %}</div>
+{% else %}
+<div class="empty">
+  <h2>No notes yet</h2>
+  <p>Upload a video or audio file, or paste a link.</p>
+  <a class="btn primary" href="/new">New job</a>
+</div>
+{% endif %}
+{% endblock %}

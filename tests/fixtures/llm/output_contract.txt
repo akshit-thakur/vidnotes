@@ -1,0 +1,7 @@
+
+## Output format
+
+Reply with exactly one JSON object and nothing else: no prose, no markdown code fences, no comments.
+It must conform to this JSON Schema:
+{"type":"object","properties":{"derived_title":{"type":"string","description":"Concise descriptive title (3-10 words). No quotes, no trailing period."},"tldr":{"type":"string","description":"One-paragraph summary of the recording."},"key_points":{"type":"array","items":{"type":"object","properties":{"text":{"type":"string"},"timestamp":{"type":["number","null"],"description":"Approximate seconds into the recording where this point was discussed."}},"required":["text"]}},"action_items":{"type":"array","items":{"type":"object","properties":{"text":{"type":"string"},"owner":{"type":["string","null"],"description":"Speaker label (e.g. 'SPEAKER_01') if assignable."},"due":{"type":["string","null"],"description":"Free-form due text if mentioned."}},"required":["text"]}},"speaker_summary":{"type":"object","additionalProperties":{"type":"string"},"description":"speaker_id -> one-line description of what that speaker contributed."}},"required":["derived_title","tldr"]}
+/no_think

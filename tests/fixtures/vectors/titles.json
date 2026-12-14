@@ -1,0 +1,34 @@
+{
+ "cases": [
+  {
+   "id": "derived",
+   "derived": "Budget sync",
+   "job": "talk.mp3",
+   "expect": "Budget sync"
+  },
+  {
+   "id": "empty",
+   "derived": "",
+   "job": "talk.mp3",
+   "expect": "talk.mp3"
+  },
+  {
+   "id": "newline",
+   "derived": "\n",
+   "job": "talk.mp3",
+   "expect": "talk.mp3"
+  },
+  {
+   "id": "spaces",
+   "derived": "  \t ",
+   "job": "talk.mp3",
+   "expect": "talk.mp3"
+  },
+  {
+   "id": "both-blank",
+   "derived": "\n",
+   "job": " ",
+   "expect": "Job 7"
+  }
+ ]
+}

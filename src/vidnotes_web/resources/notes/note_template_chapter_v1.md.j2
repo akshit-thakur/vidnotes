@@ -1,0 +1,35 @@
+# {{ summary.derived_title }}
+
+{{ summary.tldr }}
+
+**Source:** {{ source_label }}
+**Duration:** {{ "%.1f" | format(duration_seconds) }}s
+**Speakers:** {{ speakers | join(", ") }}
+**Generated:** {{ generated_at }}
+**Models:** transcription={{ whisper_model }}, summary={{ summarize_model }}
+**Prompt version:** {{ prompt_version }} | Template: {{ template_version }}
+
+---
+
+{% for kp in summary.key_points %}
+{{ kp.text }}
+
+{% endfor %}
+{% if summary.action_items %}
+---
+
+## Decisions & next steps
+
+{% for ai in summary.action_items -%}
+- {% if ai.owner %}**{{ ai.owner }}:** {% endif %}{{ ai.text }}{% if ai.due %} _({{ ai.due }})_{% endif %}
+{% endfor %}
+{% endif %}
+{% if summary.speaker_summary %}
+---
+
+## Contributors
+
+{% for sid, desc in summary.speaker_summary.items() -%}
+- **{{ sid }}** — {{ desc }}
+{% endfor %}
+{% endif %}

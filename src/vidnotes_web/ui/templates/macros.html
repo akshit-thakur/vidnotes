@@ -1,0 +1,12 @@
+{% macro badge(stage, running=False) -%}
+<span class="stage stage-{{ stage }}{{ ' running' if running }}">{{ stage }}</span>
+{%- endmacro %}
+
+{% macro note_row(n, dt, extra=None) -%}
+<a class="row" href="/notes/{{ n.uuid }}">
+  <div class="row-title">{{ n.title }}</div>
+  <div class="muted small">{{ dt(n.created_at) }}</div>
+  {% if n.tldr %}<div class="tldr">{{ n.tldr }}</div>{% endif %}
+  {% if extra %}<div class="hit small">{{ extra }}</div>{% endif %}
+</a>
+{%- endmacro %}

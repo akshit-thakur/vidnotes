@@ -1,0 +1,42 @@
+# {{ summary.derived_title }}
+
+> {{ summary.tldr }}
+
+**Source:** {{ source_label }}
+**Duration:** {{ "%.1f" | format(duration_seconds) }}s
+**Speakers:** {{ speakers | join(", ") }}
+**Generated:** {{ generated_at }}
+**Models:** transcription={{ whisper_model }}, summary={{ summarize_model }}
+**Prompt version:** {{ prompt_version }} | Template: {{ template_version }}
+
+---
+
+## Key points
+
+{% if summary.key_points -%}
+{% for kp in summary.key_points -%}
+- {% if kp.timestamp is not none %}[{{ "%.1f" | format(kp.timestamp) }}s] {% endif %}{{ kp.text }}
+{% endfor %}
+{%- else -%}
+_None recorded._
+{%- endif %}
+
+## Action items
+
+{% if summary.action_items -%}
+{% for ai in summary.action_items -%}
+- {% if ai.owner %}**{{ ai.owner }}:** {% endif %}{{ ai.text }}{% if ai.due %} _(due: {{ ai.due }})_{% endif %}
+{% endfor %}
+{%- else -%}
+_None recorded._
+{%- endif %}
+
+## Speakers
+
+{% if summary.speaker_summary -%}
+{% for sid, desc in summary.speaker_summary.items() -%}
+- **{{ sid }}** — {{ desc }}
+{% endfor %}
+{%- else -%}
+_No per-speaker summary available._
+{%- endif %}

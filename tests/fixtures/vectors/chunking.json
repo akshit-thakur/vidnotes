@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "id": "under-threshold",
+   "mode": "speaker",
+   "target": 10000,
+   "segments": [
+    {
+     "chars": 100,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 100,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 100,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 100,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 100,
+     "speaker": "SPEAKER_00"
+    }
+   ],
+   "expect": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "splits-on-speaker-change",
+   "mode": "speaker",
+   "target": 32000,
+   "segments": [
+    {
+     "chars": 30000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 30000,
+     "speaker": "SPEAKER_01"
+    },
+    {
+     "chars": 5000,
+     "speaker": "SPEAKER_01"
+    }
+   ],
+   "expect": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "never-mid-turn",
+   "mode": "speaker",
+   "target": 32000,
+   "segments": [
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    }
+   ],
+   "expect": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "any-boundary",
+   "mode": "any",
+   "target": 32000,
+   "segments": [
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    },
+    {
+     "chars": 20000,
+     "speaker": "SPEAKER_00"
+    }
+   ],
+   "expect": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  }
+ ]
+}

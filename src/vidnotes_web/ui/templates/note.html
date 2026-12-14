@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} · VidNotes{% endblock %}
+{% block page %}note{% endblock %}
+{% block content %}
+<article class="note">
+  <h1>{{ note.title }}</h1>
+  {% if note.tldr %}<div class="summary"><div class="eyebrow">AI summary</div><p>{{ note.tldr }}</p></div>{% endif %}
+
+  <details class="card">
+    <summary>Note details</summary>
+    <dl class="grid">
+      <dt>Created</dt><dd>{{ dt(note.created_at) }}</dd>
+      <dt>AI model</dt><dd>{{ note.summarize_model|model_name }}</dd>
+      <dt>Summary style</dt><dd>{{ style }}</dd>
+      <dt>Length</dt><dd>{{ (job.duration_seconds|duration if job else "") or "—" }}</dd>
+      <dt>Speakers</dt><dd>{{ speakers }}</dd>
+      <dt>Source</dt><dd>{% if job and job.source_url %}<a href="{{ job.source_url }}" target="_blank" rel="noopener">{{ job.source_url }}</a>{% else %}{{ (job.source_filename if job else None) or "Uploaded file" }}{% endif %}</dd>
+      <dt>Transcription</dt><dd>{{ job.whisper_model if job else "" }}</dd>
+      {% if job and job.approved_at %}<dt>Approved</dt><dd>{{ dt(job.approved_at) }}</dd>{% endif %}
+    </dl>
+  </details>
+
+  {% if audio %}<audio id="player" controls preload="metadata" src="/notes/{{ note.uuid }}/audio"></audio>{% endif %}
+
+  <div class="actions">
+    {% if note.prompt_version != "chapter_v1" and job %}
+    <form method="post" action="/jobs/{{ job.id }}/rerun" data-confirm="Re-summarize this recording as a chapter? The current note is replaced.">
+      <input type="hidden" name="from_stage" value="summarize"><input type="hidden" name="prompt_version" value="chapter_v1"><button class="btn">Summarize as chapter</button></form>
+    {% endif %}
+    {% if job and not job.approved_at %}
+    <form method="post" action="/jobs/{{ job.id }}/approve"><input type="hidden" name="keep_audio" value="true"><input type="hidden" name="next" value="/notes/{{ note.uuid }}"><button class="btn">Mark done</button></form>
+    {% endif %}
+    {% if audio %}
+    <form method="post" action="/jobs/{{ job.id }}/approve" data-confirm="Approve and delete the original media and audio? The note and transcript stay." data-release-audio>
+      <input type="hidden" name="keep_audio" value="false"><input type="hidden" name="next" value="/notes/{{ note.uuid }}"><button class="btn">Approve &amp; discard audio</button></form>
+    {% elif job and job.audio_discarded_at %}<span class="muted">Audio discarded.</span>{% endif %}
+    <span class="spacer"></span>
+    <a class="btn" href="/notes/{{ note.uuid }}/markdown">Download .md</a>
+    {% if job %}<a class="btn" href="/jobs/{{ job.id }}">Job</a>{% endif %}
+    <form method="post" action="/notes/{{ note.uuid }}/delete" data-confirm="Delete this note? The processing job and transcript will remain."><button class="btn danger">Delete note</button></form>
+  </div>
+
+  <div class="markdown">{{ body|safe }}</div>
+
+  {% if lines %}
+  <details class="card transcript" open>
+    <summary>Transcript</summary>
+    {% for line in lines %}
+    <p class="line spk-{{ line.color }}{{ ' has-speaker' if line.speaker }}" data-start="{{ line.start }}" data-end="{{ line.end }}">
+      <button type="button" class="jump" data-start="{{ line.start }}" {{ 'disabled title="The audio was discarded"' if not audio }}>{{ line.stamp }}</button>
+      {% if line.speaker %}<span class="speaker">{{ line.speaker }}</span>{% endif %}
+      <span class="text">{{ line.text }}</span>
+    </p>
+    {% endfor %}
+  </details>
+  {% endif %}
+</article>
+{% endblock %}

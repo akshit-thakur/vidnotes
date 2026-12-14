@@ -1,0 +1,29 @@
+{
+ "cases": [
+  {
+   "id": "inside",
+   "stored": "/home/u/lib/Notes/2026-01-01-talk.md",
+   "name": "2026-01-01-talk.md"
+  },
+  {
+   "id": "other-library",
+   "stored": "/Users/someone/Library/Application Support/VidNotes/Notes/real.md",
+   "name": "real.md"
+  },
+  {
+   "id": "outside",
+   "stored": "/etc/hosts",
+   "name": "hosts"
+  },
+  {
+   "id": "windows",
+   "stored": "C:\\\\Users\\\\u\\\\AppData\\\\Local\\\\VidNotes\\\\Notes\\\\w.md",
+   "name": "w.md"
+  },
+  {
+   "id": "traversal",
+   "stored": "../../secret.md",
+   "name": "secret.md"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}New job · VidNotes{% endblock %}
+{% block page %}new{% endblock %}
+{% block content %}
+<header class="page-head"><h1>New job</h1></header>
+{% if not preflight.llm_ok %}<div class="flash error">{{ preflight.llm }}. Summaries can't run until this is fixed in <a href="/settings#models">Settings</a>.</div>{% endif %}
+{% if preflight.missing %}<div class="flash error">{{ preflight.missing|join(", ") }} not found. Install with <code>{{ INSTALL_COMMAND }}</code> or set the path in <a href="/settings">Settings</a>.</div>{% endif %}
+
+<section class="card">
+  <h2>Files</h2>
+  <div id="drop" class="drop" tabindex="0">
+    <p><strong>Drop video or audio files here</strong> or <label class="link">choose files<input id="files" type="file" multiple accept="video/*,audio/*,.mkv,.webm,.mov,.mp4,.m4a,.mp3,.wav,.flac,.opus,.ogg" hidden></label></p>
+    <p class="muted small">Each file becomes its own job. Large files upload in 8 MB pieces and resume if the connection drops.</p>
+  </div>
+  <div class="form-grid">
+    <label>Title <input id="upload-title" type="text" placeholder="Defaults to the file name (single file only)"></label>
+    <label>Whisper model
+      <select id="upload-model">{% for m in WHISPER_MODELS %}<option value="{{ m }}" {{ 'selected' if m == settings.whisper.default_model }}>{{ WHISPER_LABELS[m] }}</option>{% endfor %}</select>
+    </label>
+  </div>
+  <ul id="uploads" class="uploads"></ul>
+  <button id="upload-start" class="btn primary" disabled {{ 'data-blocked=1' if not preflight.llm_ok or ('ffmpeg' in preflight.missing) }}>Upload and queue</button>
+</section>
+
+<section class="card">
+  <h2>Link</h2>
+  <form method="post" action="/jobs" class="form-grid">
+    <label class="wide">Link <input name="url" type="url" required placeholder="https://www.youtube.com/watch?v=…" maxlength="2048"></label>
+    <label>Title <input name="title" type="text" placeholder="Defaults to the video's title"></label>
+    <label>Whisper model
+      <select name="whisper_model">{% for m in WHISPER_MODELS %}<option value="{{ m }}" {{ 'selected' if m == settings.whisper.default_model }}>{{ WHISPER_LABELS[m] }}</option>{% endfor %}</select>
+    </label>
+    <div class="wide"><button class="btn primary" {{ 'disabled' if not preflight.llm_ok or preflight.missing }}>Queue</button></div>
+  </form>
+</section>
+{% endblock %}

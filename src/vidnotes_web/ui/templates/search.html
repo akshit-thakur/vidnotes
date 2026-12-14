@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "macros.html" import note_row %}
+{% block title %}Search · VidNotes{% endblock %}
+{% block page %}search{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Search</h1></header>
+<form action="/search" method="get" class="search-form"><input name="q" type="search" value="{{ q }}" placeholder="Search notes and transcripts" autofocus><button class="btn primary">Search</button></form>
+{% if q.strip() %}
+  <p class="muted">{{ hits|length }} result{{ "" if hits|length == 1 else "s" }} for “{{ q }}”</p>
+  <div class="list">
+  {% for hit in hits %}{{ note_row(hit.note, dt, ("Transcript at " ~ (hit.transcript_match.start_seconds|stamp) ~ ": " ~ hit.transcript_match.snippet) if hit.transcript_match else None) }}{% endfor %}
+  </div>
+  {% if not hits %}<div class="empty"><h2>No matches</h2></div>{% endif %}
+{% else %}
+  <p class="muted">Titles, summaries, note text and transcripts are searched.</p>
+{% endif %}
+{% endblock %}
